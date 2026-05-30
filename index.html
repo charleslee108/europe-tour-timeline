@@ -1,0 +1,597 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>15天欧洲深度游 · 行程时间线</title>
+<style>
+  /* ===== Reset & Variables ===== */
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --day1: #F8C8D2; --day1-dark: #D4959F; --day1-bg: #FFF5F7;
+    --day2: #A3C9A8; --day2-dark: #6E9B75; --day2-bg: #F4F9F5;
+    --day3: #D4A4A; --day3-dark: #A82E2E; --day3-bg: #FEF5F5;
+    --day4: #9B7EC4; --day4-dark: #6D4F9E; --day4-bg: #F8F5FC;
+    --day5: #D4A843; --day5-dark: #A68226; --day5-bg: #FFFCF4;
+    --text-primary: #1A1A2E; --text-secondary: #555770;
+    --bg: #FAFBFD; --card-bg: #FFFFFF; --border: #E8ECF1;
+    --shadow-sm: 0 1px 3px rgba(0,0,0,.06); --shadow-md: 0 4px 16px rgba(0,0,0,.08);
+    --shadow-lg: 0 8px 32px rgba(0,0,0,.10);
+    --radius-sm: 8px; --radius-md: 14px; --radius-lg: 20px;
+    --font-serif: 'Georgia', 'Noto Serif SC', 'Source Han Serif SC', serif;
+    --font-sans: 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+    --font-mono: 'SF Mono', 'Consolas', 'Mi mono', monospace;
+  }
+
+  html { scroll-behavior: smooth; font-size: 16px; }
+  body {
+    font-family: var(--font-sans);
+    background: var(--bg); color: var(--text-primary);
+    line-height: 1.65; -webkit-font-smoothing: antialiased;
+  }
+
+  /* ===== Layout ===== */
+  .container { max-width: 960px; margin: 0 auto; padding: 0 24px; }
+
+  /* ===== Hero Header ===== */
+  .hero {
+    background: linear-gradient(135deg, #1A1A2E 0%, #16213E 50%, #0F3460 100%);
+    color: #fff; padding: 72px 0 64px; text-align: center; position: relative; overflow: hidden;
+  }
+  .hero::before {
+    content: ''; position: absolute; top: -50%; left: -50%; width: 200%; height: 200%;
+    background: radial-gradient(ellipse at 30% 50%, rgba(248,200,210,.08) 0%, transparent 50%),
+                radial-gradient(ellipse at 70% 30%, rgba(163,201,168,.08) 0%, transparent 50%),
+                radial-gradient(ellipse at 50% 80%, rgba(155,126,196,.06) 0%, transparent 50%);
+    pointer-events: none;
+  }
+  .hero h1 {
+    font-family: var(--font-serif); font-size: clamp(2rem, 5vw, 3.2rem);
+    font-weight: 700; letter-spacing: .04em; position: relative; margin-bottom: 12px;
+  }
+  .hero .subtitle {
+    font-size: 1.1rem; color: rgba(255,255,255,.7); font-weight: 400; position: relative;
+    letter-spacing: .12em; font-family: var(--font-sans);
+  }
+  .hero .dates {
+    margin-top: 16px; font-size: .95rem; color: rgba(255,255,255,.5); position: relative;
+  }
+
+  /* ===== Stats Overview ===== */
+  .stats-bar {
+    display: grid; grid-template-columns: repeat(4, 1fr);
+    gap: 16px; margin-top: -36px; position: relative; z-index: 2; padding: 0 24px;
+  }
+  .stat-card {
+    background: var(--card-bg); border-radius: var(--radius-md);
+    padding: 24px 20px; text-align: center;
+    box-shadow: var(--shadow-md); transition: transform .25s, box-shadow .25s;
+    border: 1px solid var(--border);
+  }
+  .stat-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-lg); }
+  .stat-card .stat-icon { font-size: 1.8rem; margin-bottom: 6px; }
+  .stat-card .stat-value {
+    font-family: var(--font-serif); font-size: 2rem; font-weight: 700; color: var(--text-primary);
+  }
+  .stat-card .stat-label { font-size: .82rem; color: var(--text-secondary); margin-top: 4px; }
+
+  /* ===== Section Header ===== */
+  .section-header { text-align: center; padding: 48px 0 32px; }
+  .section-header h2 {
+    font-family: var(--font-serif); font-size: 1.8rem; font-weight: 700;
+    letter-spacing: .04em; margin-bottom: 8px;
+  }
+  .section-header p { color: var(--text-secondary); font-size: .95rem; }
+
+  /* ===== Timeline ===== */
+  .timeline { position: relative; padding: 0 0 80px; }
+
+  /* Center line */
+  .timeline::before {
+    content: ''; position: absolute; left: 50%; top: 0; bottom: 0; width: 3px;
+    background: linear-gradient(180deg,
+      var(--day1) 0%, var(--day2) 6.67%, var(--day3) 13.33%, var(--day4) 20%, var(--day5) 26.67%,
+      var(--day1) 33.33%, var(--day2) 40%, var(--day3) 46.67%, var(--day4) 53.33%, var(--day5) 60%,
+      var(--day1) 66.67%, var(--day2) 73.33%, var(--day3) 80%, var(--day4) 86.67%, var(--day5) 100%
+    );
+    transform: translateX(-50%); border-radius: 2px;
+  }
+
+  .timeline-day { position: relative; margin-bottom: 40px; }
+
+  /* Day header with colored dot + label */
+  .day-header {
+    display: flex; align-items: center; justify-content: center; gap: 12px; margin-bottom: 24px;
+  }
+  .day-dot {
+    width: 44px; height: 44px; border-radius: 50%; display: flex; align-items: center; justify-content: center;
+    font-weight: 700; font-size: .95rem; color: #fff; box-shadow: 0 4px 12px rgba(0,0,0,.15);
+    position: relative; z-index: 2; flex-shrink: 0;
+  }
+  .day-label {
+    font-family: var(--font-sans); font-size: 1.25rem; font-weight: 600;
+    z-index: 2; background: var(--card-bg); padding: 6px 18px;
+    border-radius: 20px; box-shadow: var(--shadow-sm);
+  }
+
+  /* Cards container */
+  .day-cards { display: flex; flex-direction: column; gap: 16px; }
+
+  .place-card {
+    background: var(--card-bg); border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-sm); overflow: hidden;
+    transition: transform .2s, box-shadow .2s;
+    border: 1px solid var(--border);
+    display: flex; flex-direction: column;
+  }
+  .place-card:hover { transform: translateY(-3px); box-shadow: var(--shadow-md); }
+
+  /* Color accent bar on top */
+  .card-accent { height: 5px; width: 100%; }
+
+  .card-body { padding: 20px 24px; display: flex; flex-direction: column; gap: 10px; }
+
+  .card-time-row { display: flex; align-items: center; gap: 10px; }
+  .card-time {
+    font-family: var(--font-mono); font-size: .85rem; color: #fff;
+    padding: 4px 12px; border-radius: 20px; font-weight: 600; white-space: nowrap;
+  }
+  .card-category {
+    font-size: .75rem; letter-spacing: .08em;
+    color: var(--text-secondary); font-weight: 600;
+  }
+  .card-title {
+    font-family: var(--font-serif); font-size: 1.15rem; font-weight: 700;
+    line-height: 1.3;
+  }
+  .card-desc {
+    font-size: .9rem; color: var(--text-secondary); line-height: 1.6;
+  }
+  .card-tips {
+    background: #F8F9FB; border-radius: var(--radius-sm); padding: 12px 16px;
+    font-size: .82rem; color: var(--text-secondary);
+    border-left: 3px solid #DDD;
+  }
+  .card-tips strong { color: var(--text-primary); }
+  .card-tip-item { display: flex; align-items: flex-start; gap: 8px; margin-top: 6px; }
+  .card-tip-item:first-child { margin-top: 0; }
+  .tip-icon { font-size: .9rem; flex-shrink: 0; margin-top: 1px; }
+
+  /* ===== Color Themes ===== */
+  .theme-day1 .day-dot { background: var(--day1); color: #A8465A; }
+  .theme-day1 .day-label { color: var(--day1-dark); }
+  .theme-day1 .card-accent { background: linear-gradient(90deg, var(--day1), var(--day1-dark)); }
+  .theme-day1 .card-time { background: var(--day1); color: #A8465A; }
+  .theme-day1 .card-tips { border-left-color: var(--day1); background: var(--day1-bg); }
+
+  .theme-day2 .day-dot { background: var(--day2); color: #3D5E42; }
+  .theme-day2 .day-label { color: var(--day2-dark); }
+  .theme-day2 .card-accent { background: linear-gradient(90deg, var(--day2), var(--day2-dark)); }
+  .theme-day2 .card-time { background: var(--day2); color: #3D5E42; }
+  .theme-day2 .card-tips { border-left-color: var(--day2); background: var(--day2-bg); }
+
+  .theme-day3 .day-dot { background: var(--day3); }
+  .theme-day3 .day-label { color: var(--day3-dark); }
+  .theme-day3 .card-accent { background: linear-gradient(90deg, var(--day3), var(--day3-dark)); }
+  .theme-day3 .card-time { background: var(--day3); }
+  .theme-day3 .card-tips { border-left-color: var(--day3); background: var(--day3-bg); }
+
+  .theme-day4 .day-dot { background: var(--day4); }
+  .theme-day4 .day-label { color: var(--day4-dark); }
+  .theme-day4 .card-accent { background: linear-gradient(90deg, var(--day4), var(--day4-dark)); }
+  .theme-day4 .card-time { background: var(--day4); }
+  .theme-day4 .card-tips { border-left-color: var(--day4); background: var(--day4-bg); }
+
+  .theme-day5 .day-dot { background: var(--day5); color: #6B4D15; }
+  .theme-day5 .day-label { color: var(--day5-dark); }
+  .theme-day5 .card-accent { background: linear-gradient(90deg, var(--day5), var(--day5-dark)); }
+  .theme-day5 .card-time { background: var(--day5); color: #6B4D15; }
+  .theme-day5 .card-tips { border-left-color: var(--day5); background: var(--day5-bg); }
+
+  /* ===== Day Route Badge ===== */
+  .day-route {
+    font-size: .78rem; color: var(--text-secondary); font-weight: 500;
+    background: #F1F3F6; padding: 3px 10px; border-radius: 12px;
+    display: inline-block; align-self: flex-start;
+  }
+
+  /* ===== Country Tags ===== */
+  .country-tag {
+    display: inline-block; font-size: .7rem; font-weight: 700;
+    letter-spacing: .06em; padding: 3px 10px;
+    border-radius: 4px; margin-right: 4px;
+  }
+  .tag-fr { background: #E3F2FD; color: #1565C0; }
+  .tag-nl { background: #FFF3E0; color: #E65100; }
+  .tag-be { background: #FCE4EC; color: #C62828; }
+  .tag-uk { background: #E8EAF6; color: #283593; }
+  .tag-it { background: #E8F5E9; color: #2E7D32; }
+  .tag-va { background: #FFF8E1; color: #F9A825; }
+  .tag-es { background: #FCE4EC; color: #AD1457; }
+
+  /* ===== Legend ===== */
+  .legend {
+    display: flex; flex-wrap: wrap; justify-content: center; gap: 16px;
+    padding: 32px 24px 0;
+  }
+  .legend-item { display: flex; align-items: center; gap: 8px; font-size: .82rem; color: var(--text-secondary); }
+  .legend-dot { width: 16px; height: 16px; border-radius: 50%; }
+
+  /* ===== Footer ===== */
+  .footer {
+    text-align: center; padding: 48px 24px; color: var(--text-secondary);
+    font-size: .82rem; border-top: 1px solid var(--border); margin-top: 40px;
+  }
+
+  /* ===== Responsive ===== */
+  @media (max-width: 768px) {
+    .stats-bar { grid-template-columns: repeat(2, 1fr); margin-top: -24px; gap: 10px; }
+    .stat-card { padding: 18px 14px; }
+    .stat-card .stat-value { font-size: 1.5rem; }
+    .hero { padding: 48px 0 40px; }
+    .hero h1 { font-size: 1.7rem; }
+    .timeline::before { left: 24px; }
+    .day-header { justify-content: flex-start; padding-left: 8px; }
+    .day-dot { width: 36px; height: 36px; font-size: .8rem; }
+    .day-label { font-size: 1.05rem; }
+    .place-card { margin-left: 0; }
+    .card-body { padding: 16px 18px; }
+  }
+
+  @media (max-width: 480px) {
+    .stats-bar { grid-template-columns: repeat(2, 1fr); gap: 8px; }
+    .legend { gap: 10px; }
+    .legend-item { font-size: .75rem; }
+    .container { padding: 0 12px; }
+  }
+
+  /* ===== Print Styles ===== */
+  @media print {
+    .timeline::before { left: 20px; }
+    .stats-bar { break-inside: avoid; }
+    .timeline-day { break-inside: avoid; }
+    body { background: #fff; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ===== Hero ===== -->
+<header class="hero">
+  <div class="container">
+    <h1>欧洲深度游 · 15天行程时间线</h1>
+    <p class="subtitle">巴黎 · 阿姆斯特丹 · 伦敦 · 罗马 · 巴塞罗那</p>
+    <p class="dates">推荐季节：5月–10月 ｜ 预算参考：€4,500–5,800 / 人</p>
+  </div>
+</header>
+
+<!-- ===== Stats Overview ===== -->
+<div class="stats-bar">
+  <div class="stat-card">
+    <div class="stat-icon">🌍</div>
+    <div class="stat-value">6</div>
+    <div class="stat-label">到访国家</div>
+  </div>
+  <div class="stat-card">
+    <div class="stat-icon">🏙️</div>
+    <div class="stat-value">10</div>
+    <div class="stat-label">探索城市</div>
+  </div>
+  <div class="stat-card">
+    <div class="stat-icon">📍</div>
+    <div class="stat-value">38</div>
+    <div class="stat-label">精选景点</div>
+  </div>
+  <div class="stat-card">
+    <div class="stat-icon">📅</div>
+    <div class="stat-value">15</div>
+    <div class="stat-label">行程天数</div>
+  </div>
+</div>
+
+<!-- ===== Color Legend ===== -->
+<div class="legend">
+  <div class="legend-item"><span class="legend-dot" style="background:var(--day1)"></span> 第1、6、11天</div>
+  <div class="legend-item"><span class="legend-dot" style="background:var(--day2)"></span> 第2、7、12天</div>
+  <div class="legend-item"><span class="legend-dot" style="background:var(--day3)"></span> 第3、8、13天</div>
+  <div class="legend-item"><span class="legend-dot" style="background:var(--day4)"></span> 第4、9、14天</div>
+  <div class="legend-item"><span class="legend-dot" style="background:var(--day5)"></span> 第5、10、15天</div>
+</div>
+
+<!-- ===== Section Header ===== -->
+<div class="section-header">
+  <h2>行程一览</h2>
+  <p>每一天对应一种颜色主题，点击卡片查看详细攻略</p>
+</div>
+
+<!-- ===== Timeline ===== -->
+<div class="timeline container" id="timeline">
+  <!-- 由 JavaScript 渲染 -->
+</div>
+
+<!-- ===== Footer ===== -->
+<footer class="footer">
+  <p>欧洲深度游行程 · 为热爱探索的旅行者精心制作 · 旅行贴士更新至 2025年5月</p>
+  <p style="margin-top:6px;opacity:.6">开放时间可能因季节调整 — 出行前请务必确认各景点最新信息</p>
+</footer>
+
+<script>
+// ===== 行程数据 =====
+const itinerary = [
+  // 第1天 — 巴黎抵达（樱花粉）
+  {
+    day: 1, theme: "theme-day1", country: "France", countryTag: "tag-fr", route: "抵达 → 埃菲尔铁塔 → 塞纳河晚餐游船",
+    places: [
+      { time: "12:00", cat: "抵达", title: "抵达戴高乐机场 (CDG)", desc: "完成入关手续，提取行李。乘坐 RER B 线前往巴黎市中心（约35分钟，€11.40）。建议入住第7区酒店，步行可达埃菲尔铁塔。", tips: ["🛄 在机场 RER 售票处购买 Navigo Easy 交通卡，方便乘坐地铁和公交。", "📱 下载 RATP 官方 App，可实时查询巴黎公交时刻表。"] },
+      { time: "15:30", cat: "地标", title: "埃菲尔铁塔 — 铁娘子登顶", desc: "乘坐电梯前往第2层（115米），俯瞰战神广场、夏乐宫，以及塞纳河蜿蜒穿过城市的壮丽全景。傍晚时分铁塔整点闪灯，浪漫至极。", tips: ["🎟️ 提前30天以上在 toureiffel.paris 预订门票 — 顶层票往往提前数周售罄。", "📸 最佳拍照机位：对岸的夏乐宫平台，日落前30分钟到达可拍到金色铁塔。"] },
+      { time: "19:00", cat: "晚餐", title: "塞纳河晚餐游船", desc: "登上 Bateaux Parisiens 玻璃顶游船，开启2.5小时的塞纳河晚餐巡航。沿途经过巴黎圣母院、卢浮宫和一座座灯光璀璨的古桥，同时享用三道式法式大餐。", tips: ["🍷 加购靠窗座位只需多付 €20 — 全程无遮挡河景，绝对值得。", "🕐 登船地点在埃菲尔铁塔附近的 Port de la Bourdonnais，请提前30分钟办理登船手续。"] }
+    ]
+  },
+  // 第2天 — 巴黎博物馆（竹绿）
+  {
+    day: 2, theme: "theme-day2", country: "France", countryTag: "tag-fr", route: "卢浮宫 → 杜乐丽花园 → 巴黎圣母院 → 拉丁区",
+    places: [
+      { time: "09:00", cat: "博物馆", title: "卢浮宫 — 清晨与大师对话", desc: "从标志性的玻璃金字塔入口进入。优先参观德侬馆：蒙娜丽莎、萨莫色雷斯的胜利女神，以及阿波罗画廊。这座博物馆收藏超过35,000件艺术品，展厅面积达60,000平方米。", tips: ["🎫 使用 Carrousel du Louvre 地下商场入口 — 排队时间比金字塔入口短得多。", "🗺️ 入馆时领取免费导览图；卢浮宫极易迷路，建议预留至少3小时。"] },
+      { time: "13:00", cat: "花园", title: "杜乐丽花园 & 午餐", desc: "漫步由安德烈·勒诺特尔设计的法式古典园林。在花园亭台品尝可丽饼和咖啡奶油，然后向西步行前往协和广场。", tips: ["🥐 Angelina（毗邻里沃利街）的热巧克力堪称传奇 — 排队也值得。", "🪑 喷泉周围的绿色金属椅免费使用 — 是午后小憩的完美角落。"] },
+      { time: "15:30", cat: "教堂", title: "巴黎圣母院 — 浴火重生", desc: "参观2024年12月重新开放的哥特式杰作。欣赏重新洁净的玫瑰花窗、飞扶壁，以及午后阳光下的石灰岩外墙，焕然一新。", tips: ["⛪ 免费入场，但通过官方 Notre-Dame App 预约时段可避免2小时的排队。", "🔔 攀登422级台阶登塔楼，可近距离观赏石兽雕像，俯瞰塞纳河全景。"] },
+      { time: "18:00", cat: "街区", title: "拉丁区 & 莎士比亚书店", desc: "漫步拉丁区的 medieval 小巷。参观传奇英文书店莎士比亚书店，然后在穆夫塔街找一家小酒馆享用晚餐。", tips: ["📚 莎士比亚书店顶楼阅览室提供免费 Wi-Fi 和一台钢琴 — 是隐藏的文艺圣地。", "🍽️ Le Coupe-Chou（拉诺街）坐落于一座14世纪私宅内，供应经典法餐。"] }
+    ]
+  },
+  // 第3天 — 蒙马特 & 玛莱区（鸟居红）
+  {
+    day: 3, theme: "theme-day3", country: "France", countryTag: "tag-fr", route: "蒙马特 → 圣心堂 → 玛莱区 → 晚间出发",
+    places: [
+      { time: "08:30", cat: "街区", title: "蒙马特高地 — 艺术家之丘", desc: "登上蒙马特高地，参观圣心堂。在小丘广场看肖像画家创作，寻找爬满常春藤的「玫瑰之家」，顺道探访巴黎最后的城市葡萄园（Clos Montmartre）。", tips: ["🚡 乘坐蒙马特缆车（与地铁票通用）可免去300级台阶攀登。", "☕ 诺万街的 Le Consulat 咖啡馆是巴黎出镜率最高的街角之一。"] },
+      { time: "12:30", cat: "街区", title: "玛莱区 — 时尚与永恒", desc: "探索巴黎最时髦的第3、4区。在弗朗斯-布尔乔瓦街淘复古精品，欣赏巴黎最古老的规划广场 — 孚日广场，然后在 rosiers 街品尝法拉费。", tips: ["🥙 L'As du Fallafel 是网红店 — 排队但移动很快，记得点「特制」搭配烤茄子。", "🏛️ 卡纳瓦莱博物馆（免费）在两座相连的文艺复兴式私宅中讲述巴黎历史。"] },
+      { time: "17:00", cat: "交通", title: "北站 → 大力士列车前往阿姆斯特丹", desc: "登上高速 Thalys 列车前往阿姆斯特丹中央车站（3小时20分）。安坐窗边，欣赏乡间风光，傍晚抵达荷兰首都。", tips: ["🚄 提前2周在 thalys.com 预订标准座 — 票价低至 €35。", "🧳 行李限额：每人2件行李箱 + 1件手提包，手提行李无重量限制。"] },
+      { time: "21:00", cat: "街区", title: "阿姆斯特丹夜漫步 — 约丹区", desc: "入住后，沿约丹区小巷散步。鹅卵石街道、烛光棕色咖啡馆，以及自行车铃声在夜色中轻轻回荡，阿姆斯特丹的氛围感瞬间拉满。", tips: ["🍺 在 Café 't Smalle（1780年创立）品尝本地白啤 — 运河边的露台无比惬意。", "🚲 注意自行车道！红色铺装路面专供骑行者使用，他们骑得飞快。"] }
+    ]
+  },
+  // 第4天 — 阿姆斯特丹运河 & 艺术（紫藤紫）
+  {
+    day: 4, theme: "theme-day4", country: "Netherlands", countryTag: "tag-nl", route: "运河游船 → 梵高博物馆 → 博物馆广场 → 代皮普区",
+    places: [
+      { time: "09:30", cat: "游船", title: "阿姆斯特丹运河游船", desc: "登上经典沙龙船，进行75分钟的 UNESCO 世界遗产运河带巡游。从船上看向两岸的17世纪山形墙商住楼，穿越优雅的绅士运河，风景如画。", tips: ["🚤 选择小型电动船运营商（Flagship、Those Dam Boat Guys）— 比大型玻璃顶游船更安静、更私密。", "📷 坐在船尾露天甲板附近，可拍摄运河房屋的最佳无遮挡照片。"] },
+      { time: "11:30", cat: "博物馆", title: "梵高博物馆 — 向日葵与星空", desc: "馆内收藏世界上最多的梵高作品：200幅油画、500幅素描和700封信。按编年路线展陈，完整呈现他从荷兰暗色调写实主义到普罗旺斯爆炸式色彩的演变。", tips: ["🎫 必须提前在线预订 — 不接受现场购票。至少提前2周预订。", "🕐 准时到达您预约的时段；博物馆管理严格。语音导览（€3.50）内容非常出色。"] },
+      { time: "14:30", cat: "广场", title: "博物馆广场 & 国立博物馆花园", desc: "在博物馆广场的大草坪上放松休憩。与标志性的「I AMSTERDAM」字母合影，参观国立博物馆后方免费的雕塑花园，观看混凝土碗中的滑板者表演。", tips: ["🍟 Friteshuis Vleminckx（步行5分钟）供应全城最好的佛兰德斯薯条，自1957年以来提供20多种酱料选择。", "🏛️ 如果还有精力，可花2小时参观国立博物馆精华（夜巡、维米尔）— 但今天建议适度。"] },
+      { time: "17:00", cat: "街区", title: "代皮普区 — 波西米亚美食天堂", desc: "阿姆斯特丹的「拉丁区」。逛欧洲最大的日常市集 — 阿尔伯特·凯普市场，然后在费迪南·博尔街无数民族餐厅和时尚鸡尾酒吧中挑选晚餐去处。", tips: ["🧇 在阿尔伯特·凯普市场尝一口铁板新鲜出炉的荷式华夫饼 — 改变人生体验。", "🍸 Bar Oldenhof 是一家隐藏在埃斯特·斯韦林克街无标记门后的 speakeasy 酒吧 — 记得按门铃。"] }
+    ]
+  },
+  // 第5天 — 阿姆斯特丹深度（金色）
+  {
+    day: 5, theme: "theme-day5", country: "Netherlands", countryTag: "tag-nl", route: "国立博物馆 → 贝居安院 → 安妮·弗兰克之家 → 晚间出发",
+    places: [
+      { time: "09:00", cat: "博物馆", title: "国立博物馆 — 荷兰黄金时代", desc: "用一上午时间参观国立博物馆荣誉画廊。站在伦勃朗巨作《夜巡》前，欣赏维米尔宁静的《倒牛奶的女仆》，以及17世纪商人家庭的精致玩偶屋。", tips: ["🎫 I Amsterdam 城市卡包含国立博物馆门票 + 无限次 GVB 公共交通 — 多博物馆日行程超值。", "📚 居伊彭斯图书馆（研究图书馆）是荷兰最美的阅览室 — 对游客开放参观。"] },
+      { time: "12:30", cat: "庭院", title: "贝居安院 — 隐匿的圣地", desc: "从斯普伊广场穿过一道不起眼的门洞，进入这座静谧的14世纪庭院。这座历史贝居安院（虔诚女性社区）保留了阿姆斯特丹最古老的木屋（约1528年）。", tips: ["🤫 院内请保持安静 — 至今仍有居民在此生活。允许拍照但请低调。", "🕯️ 小教堂（宗教改革期间对街道隐藏）每天举行祈祷仪式。"] },
+      { time: "14:30", cat: "历史", title: "安妮·弗兰克之家", desc: "走进安妮·弗兰克与家人藏身761天的秘密附楼。原始日记本在馆内展出，房间按照奥托·弗兰克的意愿保持空置 — 是一次深刻动人的体验。", tips: ["🎫 每周二上午10:00 CET 放出6周后参观时段的门票 — 请设置日历提醒。", "⏱️ 参观时长恰好1小时；博物馆对人流管控严格。附楼内禁止拍照。"] },
+      { time: "18:30", cat: "交通", title: "阿姆斯特丹中央车站 → 大力士列车前往布鲁塞尔", desc: "登上 Thalys 前往布鲁塞尔南站（1小时50分）。抵达欧盟事实上的首都，在大广场附近办理入住，享用一顿比利时 Late 晚餐。", tips: ["🍟 Maison Antoine（欧盟区附近）供应比利时最著名的薯条 — 营业至凌晨1点。", "🍺 Delirium Café 以吉尼斯世界纪录的2,000+种啤酒闻名 — 距大广场步行5分钟。"] }
+    ]
+  },
+  // 第6天 — 布鲁塞尔（樱花粉）
+  {
+    day: 6, theme: "theme-day1", country: "Belgium", countryTag: "tag-be", route: "大广场 → 撒尿小童 → 原子球塔 → 比利时华夫饼",
+    places: [
+      { time: "09:00", cat: "广场", title: "大广场 — 世界上最美的广场", desc: "站在被雨果称为「世界上最美的广场」的中央，环顾镀金行会大楼、96米高的市政厅尖塔，以及国王之家。", tips: ["📸 早上8:30前到达，可在旅游团涌入前拍到空无一人的广场。", "🌸 每两年（8月），广场会铺满秋海棠花毯 — 值得专门安排行程。"] },
+      { time: "10:30", cat: "地标", title: "撒尿小童 & 漫画墙徒步", desc: "参观这座体现布鲁塞尔不拘一格精神的小雕像（看看他今天穿什么服装！）。然后沿着漫画墙徒步路线，寻找遍布市中心的漫画壁画。", tips: ["👗 访问 mannekenpis.brussels 查看今天小童穿的是哪套服装（拥有1,000+套服装！）。", "📚 比利时漫画艺术中心（CBBD）坐落于维克多·奥尔塔设计的精美新艺术风格仓库内。"] },
+      { time: "14:00", cat: "地标", title: "原子球塔 — 复古未来主义地标", desc: "为1958年世博会而建，这座102米高的「铁结晶体放大1,650亿倍」建筑，从顶部球体可俯瞰全景，连接球体的自动扶梯充满超现实感。", tips: ["🚇 乘坐地铁6号线至 Heysel 站 — 原子球塔就在车站正上方。", "🎫 与毗邻的 Mini-Europe 微缩景观园购买联票可节省 €5。"] },
+      { time: "17:00", cat: "美食", title: "比利时美食巡礼", desc: "在 Maison Dandoy 品尝华夫饼，在 Chez Léon 享用青口配薯条，最后在 Pierre Marcolini 或 Neuhaus 选购 praline 巧克力 — 布鲁塞尔是重量级美食之都。", tips: ["🧇 列日华夫饼（致密、含焦糖珍珠糖）> 布鲁塞尔华夫饼（轻盈、长方形）— 相信本地人的选择。", "🍫 皇家圣于贝尔拱廊（1847年）是世界上第一个购物廊，云集最精致的巧克力大师。"] }
+    ]
+  },
+  // 第7天 — 布鲁日一日游（竹绿）
+  {
+    day: 7, theme: "theme-day2", country: "Belgium", countryTag: "tag-be", route: "一日游：布鲁塞尔 → 布鲁日 → 布鲁塞尔",
+    places: [
+      { time: "08:30", cat: "交通", title: "乘火车前往布鲁日（布鲁塞尔出发1小时）", desc: "从布鲁塞尔中央车站乘坐 IC 列车前往布鲁日。中世纪市中心距火车站步行15分钟。在「't Zand」广场的游客办公室领取免费地图。", tips: ["🚂 周末往返票（weekendbiljet）享5折 — 周六/周日出行票价减半。", "📱 下载 SNCB/NMBS 官方 App 可查询实时列车时刻和站台信息。"] },
+      { time: "10:00", cat: "中心", title: "集市广场 & 钟楼", desc: "攀登13世纪钟楼的366级台阶，俯瞰布鲁日红瓦屋顶和蜿蜒运河的全景。钟楼的47座钟琴每刻钟鸣响一次。", tips: ["🎫 钟楼门票按30分钟时段预约 — 在线购买（visitbruges.be）可避开晨间排队。", "🛍️ 集市广场每周三上午有集市，自985年以来一直售卖鲜花、奶酪和本地手工艺品。"] },
+      { time: "12:30", cat: "运河", title: "城堡广场 & 运河游船", desc: "参观城堡广场上哥特式的市政厅（1376年）。然后在五个登船点之一乘坐开放式游船，进行30分钟的「北方威尼斯」运河巡游。", desc: "在五个登船点之一乘坐30分钟开放式游船，穿梭于「北方威尼斯」的运河之间。", tips: ["🚣 游船每15分钟一班（3月至11月10:00–18:00），部分运营商只收现金 — 请备好 €12/人。", "🏛️ 城堡广场上的圣血圣殿（免费）据称供奉着一滴基督圣血。"] },
+      { time: "15:00", cat: "街区", title: "爱之湖 & 贝居安院 — 湖光与静谧", desc: "向南步行至爱之湖和如童话般的桥梁，然后进入宁静的贝居安院 — 一座14世纪的白墙庭院，本笃会修女至今仍居住于此。", tips: ["🦢 可以在爱之湖公园喂天鹅 — 允许且它们很友好。", "🍺 De Halve Maan 酿酒厂（自1856年） tour 终点在屋顶露台，可俯瞰城市全景 + 免费品尝 Brugse Zot 啤酒。"] },
+      { time: "18:00", cat: "交通", title: "返回布鲁塞尔 & 晚间活动", desc: "乘火车返回布鲁塞尔（约1小时）。享受在比利时的最后一晚：或许可以在 Moeder Lambic 品尝啤酒，或在 L'Archiduc 听爵士乐，为明天搭乘欧洲之星前往伦敦做准备。", tips: ["🍺 Cantillon 酿酒厂（安德莱赫特）生产自然发酵兰比克啤酒 — 17:00前开放，参观如同时光隧道。", "🎷 L'Archiduc 是一家装饰艺术风格爵士酒吧，迈尔斯·戴维斯和纳金高曾在此演出 — 着装有要求。"] }
+    ]
+  },
+  // 第8天 — 伦敦地标（鸟居红）
+  {
+    day: 8, theme: "theme-day3", country: "United Kingdom", countryTag: "tag-uk", route: "欧洲之星到伦敦 → 大本钟 → 威斯敏斯特 → 伦敦眼 → 考文特花园",
+    places: [
+      { time: "07:30", cat: "交通", title: "欧洲之星：布鲁塞尔 → 伦敦圣潘克拉斯（2小时）", desc: "在布鲁塞尔南站登上欧洲之星。出境/入境检查在出发前完成。抵达宏伟的哥特式圣潘克拉斯国际车站 — 它本身就是一个地标。", tips: ["🛂 出发前45–60分钟到达车站，完成安检 + 英国边境检查（与申根区分开）。", "🎫 在 eurostar.com 预订欧洲之星标准座 — 越早越便宜，票价从 €52 起。"] },
+      { time: "10:00", cat: "地标", title: "大本钟 & 威斯敏斯特宫", desc: "从威斯敏斯特地铁站步行至伊丽莎白塔（大本钟是里面的钟！）和哥特复兴式威斯敏斯特宫。穿过威斯敏斯特桥拍摄标志性河景照片。", tips: ["🔔 英国居民可通过议员担保预约免费进入议会大厦内部参观。国际游客：周六有付费导览。", "📸 最佳拍摄角度：兰贝斯桥（北面200米）可将大本钟与伦敦眼同框摄入。"] },
+      { time: "12:00", cat: "教堂", title: "威斯敏斯特教堂 — 千年历史", desc: "自1066年以来每一位英国君主的加冕典礼都在此举行。走过与征服者威廉相同的主殿，参观「诗人角」（乔叟、狄更斯、奥斯汀），以及2011年皇家婚礼的通道。", tips: ["🎟️ 在线预订牧师带领导览（额外 £10）— 可进入一般公众无法进入的圣爱德华 Confessor 墓室。", "🕍 参加晚祷（工作日17:00，周末15:00）可获得一次免费、令人脊背发凉的唱诗体验。"] },
+      { time: "15:30", cat: "观景", title: "伦敦眼 & 南岸漫步", desc: "乘坐欧洲最高的悬臂式观景轮（135米）。然后沿南岸向东步行：街头艺人、国家剧院，以及泰特现代美术馆的免费馆藏。", tips: ["🎡 快速通道票可节省45分钟以上高峰等候时间。日落时段票最早被订完 — 提前数周预订。", "🎨 泰特现代美术馆布拉瓦特尼克楼10层观景台免费开放，可欣赏壮观的天际线全景。"] },
+      { time: "19:00", cat: "街区", title: "考文特花园 & 西区", desc: "市场大楼下的街头歌剧演唱、精品店，以及在西区演出前享用剧院晚餐。可从《悲惨世界》《歌剧魅影》《汉密尔顿》或前沿话剧中选择。", tips: ["🎭 TKTS 售票亭（莱斯特广场）出售当日西区门票，折扣高达50% — 上午10点前到达。", "🍸 Mr Fogg's Tavern（考文特花园）是一家维多利亚探险家主题酒吧，鸡尾酒装在茶壶中上桌。"] }
+    ]
+  },
+  // 第9天 — 伦敦博物馆 &  Tower（紫藤紫）
+  {
+    day: 9, theme: "theme-day4", country: "United Kingdom", countryTag: "tag-uk", route: "大英博物馆 → 伦敦塔 → 塔桥 → 晚间航班",
+    places: [
+      { time: "09:30", cat: "博物馆", title: "大英博物馆 — 一座建筑里的人类史", desc: "罗塞塔石碑。帕特农神庙大理石雕塑。埃及木乃伊。萨顿胡宝藏。这或许是地球上最伟大的人类文物收藏 — 而且完全免费。", tips: ["🗺️ 博物馆规模巨大。跟随信息台提供的「十大精品」路线（询问工作人员）进行2小时精华游。", "🏛️ 从 Montague Place 后门入口进入 — 排队时间比大法庭主入口短得多。"] },
+      { time: "13:00", cat: "城堡", title: "伦敦塔 — 王冠珠宝 & 守卫", desc: "一座有950年历史的要塞、监狱和宝库。参观王冠珠宝（包括530克拉的库里南 I 钻石），参加免费的守卫（Beefeater）导览，并会见伦敦塔的渡鸦。", tips: ["👑 开门时（周二–周六9:00，周日/周一10:00）到达并直奔王冠珠宝，赶在排队形成之前。", "🦅 六只渡鸦必须始终生活在伦敦塔内 — 传说如果它们离开，王国就会陷落。"] },
+      { time: "15:30", cat: "桥梁", title: "塔桥 — 维多利亚工程奇迹", desc: "走过42米高的玻璃地板步道，参观维多利亚时代的机房。这座桥每年为高大船只开启约800次。", tips: ["🌉 查阅 towerbridge.org.uk 的桥梁开启时间表 — 亲眼目睹塔桥开启是罕见而壮观的景象。", "🎫 伦敦塔 + 塔桥联票可节省约15%。"] },
+      { time: "18:30", cat: "交通", title: "伦敦斯坦斯特德 → 瑞安航空飞往罗马（2小时30分）", desc: "从利物浦街站乘坐斯坦斯特德特快（50分钟）。飞往罗马钱皮诺机场（CIA）。深夜在特米尼车站附近办理入住 — 永恒之城在黎明等待着你。", tips: ["✈️ 斯坦斯特德安检可能较慢 — 出发前2小时到达。过安检后购买免税商品。", "🚕 从钱皮诺机场到罗马市中心的固定出租车费率为 €30（仅限白色正规出租车）。避免在航站楼内搭理拉客的人。"] }
+    ]
+  },
+  // 第10天 — 罗马古迹（金色）
+  {
+    day: 10, theme: "theme-day5", country: "Italy", countryTag: "tag-it", route: "斗兽场 → 古罗马广场 → 帕拉蒂尼山 → 特拉斯提弗列",
+    places: [
+      { time: "08:30", cat: "古迹", title: "斗兽场 — 角斗士的竞技场", desc: "进入这座有2,000年历史的圆形剧场，它曾容纳65,000名观众。如已预订，可走上竞技场地板，攀登至上层看台，想象罗马人群中爆发的怒吼。", tips: ["🎫 「完整体验」票包含竞技场地板 + 地下 hypogeum — 在 coopculture.it 恰好提前30天预订。", "🕖 8:30 开的时段最为理想：气温更凉爽、光线更柔和、人数显著更少。"] },
+      { time: "11:30", cat: "遗址", title: "古罗马广场 & 帕拉蒂尼山 — 帝国的首都", desc: "斗兽场门票包含古罗马广场。沿着神圣大道（Via Sacra）走过农神殿、元老院和维斯塔贞女花园。攀登帕拉蒂尼山 — 传说中罗穆卢斯建立罗马的地方。", tips: ["📖 租用语音导览或下载免费的 Rick Steves 语音导览 — 没有背景知识，古罗马广场只是一片碎石场。", "💧 在古罗马广场的「纳索尼」古式饮水喷泉补充水瓶 — 冷水、洁净、免费。"] },
+      { time: "14:30", cat: "古迹", title: "特雷维喷泉 & 万神殿 — 巴洛克罗马", desc: "背对特雷维喷泉，右手持硬币从左肩上方投入（确保重返罗马）。步行8分钟前往万神殿 — 世界上最大的无钢筋混凝土穹顶。", tips: ["🪙 投1枚硬币 = 重返罗马；2枚 = 新恋情；3枚 = 婚姻。每年收集约 €150万 用于慈善。", "🏛️ 万神殿需要 €5 门票（罗马居民、18岁以下免费）。穹顶的「天窗」直接暴露在雨中 — 暴风雨中无比壮观。"] },
+      { time: "18:30", cat: "街区", title: "特拉斯提弗列 — 罗马的暮色", desc: "穿过台伯河来到罗马最有氛围的街区。常春藤覆盖的小酒馆、鹅卵石小巷，以及灯笼散发的温暖光芒。在家庭经营的 osterial 享用晚餐，配上一壶家常葡萄酒。", tips: ["🍝 Da Enzo al 29 是传奇选择（晚上7点开门前30分钟到达排队）。", "🍦 Otaleg!（Via dei Principe，意为「倒写gelato」）制作小批量手工 Gelato — 推荐无花果乳清奶酪口味。"] }
+    ]
+  },
+  // 第11天 — 梵蒂冈（樱花粉）
+  {
+    day: 11, theme: "theme-day1", country: "Vatican", countryTag: "tag-va", route: "梵蒂冈博物馆 → 西斯廷教堂 → 圣彼得大教堂 → 晚间列车",
+    places: [
+      { time: "07:30", cat: "博物馆", title: "梵蒂冈博物馆 & 西斯廷教堂", desc: "世界上最小的国家蕴藏着惊人的艺术力量：7公里长的画廊以米开朗基罗的西斯廷教堂天顶画为终点。地图画廊、拉斐尔画室和螺旋布拉曼特楼梯都不容错过。", tips: ["🎫 「尊享体验」早鸟导览（7:30 AM）让您在普通公众之前进入西斯廷教堂 — 提前60天在 museivaticani.va 预订。", "📸 西斯廷教堂内禁止拍照和交谈。守卫严格执行。肩部和膝盖必须遮盖。"] },
+      { time: "11:30", cat: "教堂", title: "圣彼得大教堂 & 穹顶攀登", desc: "进入基督教世界最大的教堂。站在米开朗基罗的《哀悼基督》之下，欣赏贝尼尼29米高的青铜华盖，攀登551级台阶至穹顶顶部，俯瞰罗马神圣全景。", tips: ["🛗 支付 €8 乘坐电梯（节省231级台阶），然后攀登剩余320级 — 最后的螺旋楼梯狭窄但震撼。", "⛪ 大教堂免费；穹顶攀登 €8（楼梯）或 €10（电梯）。着装要求严格执行：禁止短裤、禁止裸露肩膀。"] },
+      { time: "14:00", cat: "广场", title: "圣彼得广场 & 教皇公开接见", desc: "贝尼尼设计的巨型椭圆形广场由284根柱子和140尊圣人雕像环绕。周三，教皇举行公开接见（门票免费但必须预约）。", tips: ["🕊️ 教皇公开接见门票：通过教皇 Household 秘书处免费预订（prefettura.papale@binetti.va）。", "📮 从梵蒂冈邮局寄一张明信片 — 它拥有自己的邮票，且据说比意大利邮政系统更可靠。"] },
+      { time: "17:00", cat: "交通", title: "罗马特米尼 → 红箭高速列车前往佛罗伦萨（1小时30分）", desc: "登上意大利高速红箭列车前往佛罗伦萨新圣母玛利亚车站。在清晨抵达文艺复兴的心脏。", tips: ["🚄 在 trenitalia.com 预订红箭列车 — 商务座仅比标准座贵 €10–15，包含欢迎饮品 + 小食。", "🕒 区域列车票必须在乘车前打票（站台绿色打票机）。红箭电子票无需打票。"] }
+    ]
+  },
+  // 第12天 — 佛罗伦萨文艺复兴（竹绿）
+  {
+    day: 12, theme: "theme-day2", country: "Italy", countryTag: "tag-it", route: "圣母百花大教堂 → 乌菲兹美术馆 → 老桥 → 米开朗基罗广场",
+    places: [
+      { time: "08:00", cat: "教堂", title: "圣母百花大教堂 & 布鲁内莱斯基穹顶", desc: "攀登布鲁内莱斯基革命性双壳穹顶（1436年）内部的463级台阶 — 至今仍是有史以来最大的砌体穹顶。瓦萨里和祖卡里的《最后的审判》湿壁画覆盖3,600平方米。", tips: ["🎫 在 duomo.firenze.it 购买布鲁内莱斯基通票（€30）— 包含穹顶、钟楼、洗礼堂、博物馆和圣雷帕拉塔地穴。", "🕖 8:15 AM 的穹顶时段是唯一感觉不拥挤的 — 提前7天预订。"] },
+      { time: "11:00", cat: "博物馆", title: "乌菲兹美术馆 — 波提切利 & 达芬奇", desc: "世界上最重要的艺术收藏之一：波提切利的《维纳斯的诞生》和《春》，列奥纳多的《天使报喜》，卡拉瓦乔的《美杜莎》，以及八角形的「珍宝室」。", tips: ["🎫 在 uffizi.it 提前2周以上预订。8:15 AM 时段最理想；11:00 AM 时段最拥挤。", "⌛ 如果时间有限，优先参观10–14室（波提切利）、15室（列奥纳多）和43室（卡拉瓦乔）。"] },
+      { time: "14:00", cat: "桥梁", title: "老桥 — 珠宝之桥", desc: "佛罗伦萨唯一在二战中幸存下来的桥梁，自16世纪以来两侧林立金匠和珠宝商店铺。在黄金时刻走过老桥，可欣赏城市最浪漫的景色。", tips: ["💎 自1593年费迪南多一世驱逐肉铺以来，店铺一直是珠宝商 — 上方的瓦萨里走廊连接乌菲兹与皮蒂宫。", "🍦 Gelateria della Passera（Passera 广场）是一个微小的本地秘密 — 没有游客，纯正的手工 bliss。"] },
+      { time: "17:30", cat: "观景点", title: "米开朗基罗广场 — 佛罗伦萨日落", desc: "攀登（或乘坐12/13路公交）至佛罗伦萨最著名的露台。整个文艺复兴城市在脚下展开：圣母百花大教堂、旧宫、圣十字教堂，以及映照在黄昏天空中的阿诺河。", tips: ["🌅 在日落前45分钟到达，在台阶上占据一席之地 — 人多。带上一瓶基安蒂红酒。", "⛪ San Miniato al Monte（再往上走5分钟）每天17:30有格列高利圣咏晚祷 — 空灵绝伦。"] }
+    ]
+  },
+  // 第13天 — 威尼斯水上之城（鸟居红）
+  {
+    day: 13, theme: "theme-day3", country: "Italy", countryTag: "tag-it", route: "乘火车至威尼斯 → 圣马可广场 → 总督宫 → 贡多拉 → 里亚尔托",
+    places: [
+      { time: "07:30", cat: "交通", title: "红箭高速列车：佛罗伦萨 → 威尼斯圣露西亚（2小时15分）", desc: "抵达威尼斯圣露西亚车站 — 车站直接面向大运河。祖母绿水道、水上巴士和教堂穹顶的景象宛如电影画面。", tips: ["🚤 乘坐1号线水上巴士（沿大运河）至圣马可广场是一趟预算友好的观光之旅 — 坐在船头露天甲板。", "🛄 如果无法提前办理入住，可在车站寄存行李（€6/件）。在鹅卵石桥上拖行李箱是一场体能训练。"] },
+      { time: "10:30", cat: "广场", title: "圣马可广场 — 欧洲的客厅", desc: "拿破仑称其为「欧洲最美丽的客厅」。拜占庭式的圣母圣马可大教堂穹顶、高耸的钟楼，以及自1720年营业的 Florian 咖啡馆环绕着大理石广场。", tips: ["☕ Florian 咖啡馆的一杯咖啡价格为 €12+，但现场乐团和300年历史使其成为值得考虑的奢侈。", "🕊️ 不要喂鸽子 — 自2008年以来罚款高达 €700。"] },
+      { time: "12:00", cat: "宫殿", title: "总督宫 & 叹息桥", desc: "参观威尼斯统治者的哥特式宫殿。穿过「 major 会议厅」（欧洲最大的房间之一），穿过叹息桥进入监狱，参观卡萨诺瓦被关押的牢房。", tips: ["🎫 「秘密行程」导览（€32）带您穿过隐藏通道、酷刑室和卡萨诺瓦的牢房 — 在 palazzoducale.visitmuve.it 预订。", "📸 叹息桥的最佳拍摄角度来自桥外的 Paglia 桥。"] },
+      { time: "15:00", cat: "水道", title: "贡多拉之旅 & 隐秘运河", desc: "30分钟的贡多拉之旅穿越威尼斯的隐秘运河。跳过繁忙的大运河，要求前往 San Polo 和 Dorsoduro 的安静住宅运河。固定费率：白天 €80，傍晚 €100。", tips: ["🎵 贡多拉小夜曲需额外付费 — 出发前商定价格。官方费率见 comune.venezia.it。", "🚣 横渡大运河的贡多拉渡轮（traghetto）费用为 €2，提供60秒的贡多拉体验。"] },
+      { time: "18:00", cat: "街区", title: "里亚尔托市场 & 小食（Cicchetti）巡礼", desc: "步行至里亚尔托桥区域。鱼市在下午已关闭，但周围的 bacari（葡萄酒吧）热闹非凡。进行一场 cicchetti 巡礼：炸海鲜小盘、polpette 和酸甜沙丁鱼。", tips: ["🍷 Cantina Do Mori（自1462年）是威尼斯最古老的 bacaro — 像500年前的商人们一样站在铜制柜台前。", "🍹 尝试一杯威尼斯 Spritz（Select，不是 Aperol — 这才是本地方式）配您的小食。"] }
+    ]
+  },
+  // 第14天 — 巴塞罗那高迪（紫藤紫）
+  {
+    day: 14, theme: "theme-day4", country: "Spain", countryTag: "tag-es", route: "飞往巴塞罗那 → 圣家堂 → 哥特区 → 博盖利亚市场",
+    places: [
+      { time: "07:00", cat: "交通", title: "威尼斯马可·波罗机场 → 飞往巴塞罗那（2小时）", desc: "直飞至巴塞罗那埃尔普拉特机场（BCN）。乘坐 Aerobús 至加泰罗尼亚广场（35分钟，€5.90）。放下行李，直奔高迪的杰作。", tips: ["✈️ Vueling 和 Ryanair 提供 VCE↔BCN 直飞航班，票价从 €40 起。提前预订随身行李 — 登机口费用沉重。", "🚌 Aerobús 从两个航站楼每5–10分钟一班，5:30 AM–1 AM。保存返程车票存根可获得折扣。"] },
+      { time: "11:00", cat: "教堂", title: "圣家堂 — 高迪未完成的 Symphony", desc: "进入这座自1882年以来一直在建设中的大教堂。诞生立面（高迪生前完成）与受难立面形成鲜明对比。森林般的 interior 柱林向上分支成一顶光线天篷。", tips: ["🎫 在 sagradafamilia.org 提前2–3周预订。11:00 时段恰好与阳光穿过彩色玻璃的时间吻合 — 壮观无比。", "🗼 加选诞生塔电梯可获得最佳景观（受难塔面向大海，诞生塔面向山脉和城市）。"] },
+      { time: "14:00", cat: "街区", title: "哥特区 — 罗马巴塞罗那", desc: "在哥特区（Barri Gòtic）的迷宫中漫步。寻找隐藏在庭院中的2,000年古老的奥古斯都神庙立柱、高耸的巴塞罗那大教堂，以及迷人的 Sant Felip Neri 广场。", tips: ["🏛️ MUHBA 地下博物馆（rei 广场）揭示了中世纪广场下方的罗马 Barcino 街道。", "☕ Sant Felip Neri 广场的墙壁上仍带有1938年内战炸弹的弹片疤痕 — 一个安静、令人沉思的角落。"] },
+      { time: "17:00", cat: "市场", title: "博盖利亚市场 & 兰布拉大道夜漫步", desc: "巴塞罗那最著名的美食市场，自1836年以来。在柜台酒吧品尝伊比利亚火腿、新鲜生蚝、水果杯和 tapas。然后沿着林荫兰布拉大道漫步，感受城市在夜色中苏醒。", tips: ["🍤 El Quim de la Boqueria（中心过道）供应传奇的幼鱿鱼配煎蛋 — 占据柜台高脚凳，观看表演。", "⚠️ 兰布拉大道是扒手中心 — 将背包背在胸前，手机不要放在后口袋。"] }
+    ]
+  },
+  // 第15天 — 巴塞罗那告别（金色）
+  {
+    day: 15, theme: "theme-day5", country: "Spain", countryTag: "tag-es", route: "古埃尔公园 → 巴特罗之家 → 米拉之家 → 巴尔塞罗内塔 → 告别",
+    places: [
+      { time: "09:00", cat: "公园", title: "古埃尔公园 — 高迪的仙境", desc: "一座失败的花园城市变成了联合国教科文组织童话世界。马赛克蜥蜴（「El Drac」）、起伏的蛇形长椅，以及姜饼门房都是高迪想象力纯粹释放的体现。", tips: ["🎫 纪念区（Monumental Zone）门票（€10）是强制性的且会售罄 — 提前3天以上在 parkguell.barcelona 预订。", "🗺️ 免费进入区域（公园的80%）从7:00 AM–9:30 PM开放，仍提供绝佳景观和拍照机会。"] },
+      { time: "12:00", cat: "建筑", title: "格拉西亚大道 — 不和谐街区", desc: "漫步巴塞罗那最优雅的大道。三座现代主义杰作并肩而立：高迪的巴特罗之家（龙之屋）、普伊赫·卡达法尔克的阿马特列之家，以及多梅内克·蒙塔内的略奥·莫雷拉之家。", tips: ["🏠 巴特罗之家 Gold 票（€39）包含 iPad AR 导览 — 房间会变换以显示原始家具。在线预订可优惠 €4。", "🏢 米拉之家（Casa Milà，步行5分钟）屋顶有超现实的战士状烟囱群 — 最好在日落时参观。"] },
+      { time: "14:30", cat: "海滩", title: "巴尔塞罗内塔 & 地中海告别午餐", desc: "前往古老的巴尔塞罗内塔渔区。沿着海滨长廊散步，将脚尖浸入地中海，在木板路 chiringuitos 之一享用漫长的海鲜午餐，面朝大海。", tips: ["🥘 Can Majó（自1968年）供应全市最好的海鲜 paella — 预订面朝海滩的露台餐桌。", "🚲 租用 Bicing 自行车或电动滑板车，沿着4.5公里的海滨路径从巴尔塞罗内塔巡航至 Diagonal Mar。"] },
+      { time: "17:00", cat: "告别", title: "从巴塞罗那埃尔普拉特机场（BCN）出发", desc: "乘坐 Aerobús 返回机场。当您的航班起飞时，俯瞰扩建区（Eixample）的网格状街区和蓝色地中海逐渐缩小 — 15天、6个国家、无数回忆。", tips: ["🛍️ BCN 免税店有出色的西班牙葡萄酒和橄榄油 — 绝佳的最后时刻礼物。", "📝 在回家的航班上，趁记忆犹新记下您最喜欢的时刻。最好的旅行值得一本旅行后日记。"] }
+    ]
+  }
+];
+
+// ===== 渲染时间线 =====
+(function render() {
+  const container = document.getElementById('timeline');
+  let html = '';
+
+  const countryLabels = {
+    'tag-fr': '法国', 'tag-nl': '荷兰', 'tag-be': '比利时',
+    'tag-uk': '英国', 'tag-it': '意大利', 'tag-va': '梵蒂冈', 'tag-es': '西班牙'
+  };
+
+  itinerary.forEach(day => {
+    html += '<div class="timeline-day ' + day.theme + '">';
+    html += '  <div class="day-header">';
+    html += '    <div class="day-dot">第' + day.day + '天</div>';
+    html += '    <div class="day-label">第' + day.day + '天 <span class="country-tag ' + day.countryTag + '">' + countryLabels[day.countryTag] + '</span></div>';
+    html += '  </div>';
+    html += '  <div class="day-route" style="text-align:center;display:block;margin-bottom:20px;">' + day.route + '</div>';
+    html += '  <div class="day-cards">';
+
+    day.places.forEach(place => {
+      html += '    <div class="place-card">';
+      html += '      <div class="card-accent"></div>';
+      html += '      <div class="card-body">';
+      html += '        <div class="card-time-row">';
+      html += '          <span class="card-time">' + escapeHTML(place.time) + '</span>';
+      html += '          <span class="card-category">' + escapeHTML(place.cat) + '</span>';
+      html += '        </div>';
+      html += '        <div class="card-title">' + place.title + '</div>';
+      html += '        <div class="card-desc">' + place.desc + '</div>';
+      html += '        <div class="card-tips">';
+      html += '          <strong>💡 旅行贴士</strong>';
+      place.tips.forEach(tip => {
+        html += '          <div class="card-tip-item"><span class="tip-icon"></span><span>' + escapeHTML(tip) + '</span></div>';
+      });
+      html += '        </div>';
+      html += '      </div>';
+      html += '    </div>';
+    });
+
+    html += '  </div>';
+    html += '</div>';
+  });
+
+  container.innerHTML = html;
+})();
+
+function escapeHTML(str) {
+  const div = document.createElement('div');
+  div.textContent = str;
+  return div.innerHTML;
+}
+
+// ===== 滚动动画 & 数字动画 =====
+document.addEventListener('DOMContentLoaded', function() {
+  // Intersection Observer 实现滚动淡入
+  const cards = document.querySelectorAll('.place-card');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.style.opacity = '1';
+        entry.target.style.transform = 'translateY(0)';
+      }
+    });
+  }, { threshold: 0.15, rootMargin: '0px 0px -40px 0px' });
+
+  cards.forEach(card => {
+    card.style.opacity = '0';
+    card.style.transform = 'translateY(20px)';
+    card.style.transition = 'opacity .5s ease, transform .5s ease';
+    observer.observe(card);
+  });
+
+  // 统计数字动画
+  animateStats();
+});
+
+function animateStats() {
+  const statValues = document.querySelectorAll('.stat-value');
+  statValues.forEach(el => {
+    const target = parseInt(el.textContent);
+    if (isNaN(target)) return;
+    let current = 0;
+    const increment = Math.ceil(target / 40);
+    const timer = setInterval(() => {
+      current += increment;
+      if (current >= target) { current = target; clearInterval(timer); }
+      el.textContent = current;
+    }, 30);
+  });
+}
+
+// ===== 返回顶部按钮 =====
+(function() {
+  const btn = document.createElement('button');
+  btn.innerHTML = '&#8593;';
+  btn.title = '返回顶部';
+  Object.assign(btn.style, {
+    position: 'fixed', bottom: '28px', right: '28px', zIndex: '999',
+    width: '46px', height: '46px', borderRadius: '50%', border: 'none',
+    background: '#1A1A2E', color: '#fff', fontSize: '1.3rem', cursor: 'pointer',
+    boxShadow: '0 4px 16px rgba(0,0,0,.2)', transition: 'opacity .3s, transform .3s',
+    opacity: '0', transform: 'translateY(20px)', pointerEvents: 'none'
+  });
+  btn.onclick = () => window.scrollTo({ top: 0, behavior: 'smooth' });
+  document.body.appendChild(btn);
+
+  window.addEventListener('scroll', () => {
+    if (window.scrollY > 600) {
+      btn.style.opacity = '1';
+      btn.style.transform = 'translateY(0)';
+      btn.style.pointerEvents = 'auto';
+    } else {
+      btn.style.opacity = '0';
+      btn.style.transform = 'translateY(20px)';
+      btn.style.pointerEvents = 'none';
+    }
+  });
+})();
+</script>
+
+</body>
+</html>
